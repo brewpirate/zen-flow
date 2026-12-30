@@ -32,6 +32,9 @@ docs:
     - name: API Reference
       path: docs/api-reference.md
 
+plans:
+  dir: resources/plans
+
 agents:
   - domain: api-routes
     dir: packages/server/src/server/routes/
@@ -77,6 +80,14 @@ Used by `/zenflow:docs` to find and update documentation.
 | `paths` | List of named doc directories or files to monitor |
 
 Each entry in `paths` can be either a directory (with `dir` and optional `glob`) or a single file (with `path`).
+
+### `plans`
+
+Used by the `enforce-local-plans` hook to decide where plan files belong.
+
+| Key | Description |
+|-----|-------------|
+| `dir` | Directory for plan files, relative to project root (default: `resources/plans`) |
 
 ### `agents`
 

@@ -21,13 +21,16 @@ These can be invoked at any point, independently of the pipeline.
 
 | Command | What it does |
 |---------|-------------|
-| `/zen` | Opens the interactive menu listing all available commands. |
+| `/zenflow:zenflow` | Opens the interactive menu listing all available commands. |
 | `/zenflow:collab` | Long-running collaborative session (Opus). You and the agent work as partners — exploring, deciding, delegating. See the [Collab](/plugins/zenflow/collab) page. |
 | `/zenflow:context-refresh` | Writes a handoff document and prepares for a `/clear` + resume without losing context. Used within a collab session. |
 | `/zenflow:bug-fix` | Four-agent bug diagnosis and fix pipeline. |
 | `/zenflow:docs` | Identifies stale documentation and updates it. |
+| `/zenflow:build <issue>` | Builds a GitHub issue into a PR. Launched by the user, not by collab. |
+| `/zenflow:review <pr>` | Reviews a PR with structured feedback and independent runtime verification. |
+| `/zenflow:schedule` | Discovers files with `trigger_phrase` / `refresh` frontmatter and schedules periodic re-injection. |
 
-> **Temporarily removed (2026-04-15):** `/zenflow:audit`, `/zenflow:refactor`, `/zenflow:review`, `/zenflow:status`, and the `testing-anti-patterns` skill. Tracked in issues [#8](https://github.com/brewpirate/zen-flow/issues/8)–[#12](https://github.com/brewpirate/zen-flow/issues/12) for restoration.
+> **Temporarily removed (2026-04-15):** `/zenflow:audit`, `/zenflow:refactor`, `/zenflow:status`, and the `testing-anti-patterns` skill. Tracked in issues [#8](https://github.com/brewpirate/zen-flow/issues/8), [#9](https://github.com/brewpirate/zen-flow/issues/9), [#11](https://github.com/brewpirate/zen-flow/issues/11), and [#12](https://github.com/brewpirate/zen-flow/issues/12) for restoration.
 
 ## Auto-invoked
 

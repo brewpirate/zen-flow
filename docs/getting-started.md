@@ -8,10 +8,10 @@
 Add the marketplace registry, then install whichever plugins you want:
 
 ```bash
-/plugin marketplace add brewpirate/zenflow
-/plugin install zenflow@zen
-/plugin install field-notes@zen
-/plugin install total-recall@zen
+/plugin marketplace add brewpirate/zen-flow
+/plugin install zenflow@zen-marketplace
+/plugin install field-notes@zen-marketplace
+/plugin install total-recall@zen-marketplace
 /reload-plugins
 ```
 
@@ -19,7 +19,7 @@ The plugins are independent — you can install any subset. That said, `field-no
 
 ## What each plugin installs
 
-**zenflow** — adds commands under `/zenflow:*`, three enforcement hooks, and three agents. Includes `/zenflow:collab` for extended pair-programming sessions. Requires `/zenflow:init` to generate a `.claude/zen.local.md` config file for your project before use.
+**zenflow** — adds commands under `/zenflow:*`, three enforcement hooks, and two agents. Includes `/zenflow:collab` for extended pair-programming sessions. Requires `/zenflow:init` to generate a `.claude/zen.local.md` config file for your project before use.
 
 **field-notes** — adds commands under `/field-notes:*` and a browser-based HTML viewer at `plugins/field-notes/scripts/journal.html`. Writes to `.claude/journal.jsonl`.
 

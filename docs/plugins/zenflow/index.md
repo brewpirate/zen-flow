@@ -14,9 +14,9 @@ The plugin includes enforcement hooks that prevent skipping stages — for examp
 ## Installation
 
 ```bash
-/plugin marketplace add brewpirate/zenflow
-/plugin install zenflow@zen
-/plugin install field-notes@zen
+/plugin marketplace add brewpirate/zen-flow
+/plugin install zenflow@zen-marketplace
+/plugin install field-notes@zen-marketplace
 /reload-plugins
 ```
 
@@ -59,16 +59,16 @@ Several commands work outside the pipeline:
 - `/zenflow:docs` — creates or updates project documentation.
 - `/zenflow:context-refresh` — sheds accumulated context mid-session via a structured handoff.
 
-> **Temporarily removed:** `/zenflow:audit`, `/zenflow:refactor`, `/zenflow:review`, `/zenflow:status`, and the `testing-anti-patterns` skill were pruned on 2026-04-15 — tracked in issues [#8](https://github.com/brewpirate/zen-flow/issues/8)–[#12](https://github.com/brewpirate/zen-flow/issues/12) for restoration.
+> **Temporarily removed:** `/zenflow:audit`, `/zenflow:refactor`, `/zenflow:status`, and the `testing-anti-patterns` skill were pruned on 2026-04-15 — tracked in issues [#8](https://github.com/brewpirate/zen-flow/issues/8), [#9](https://github.com/brewpirate/zen-flow/issues/9), [#11](https://github.com/brewpirate/zen-flow/issues/11), and [#12](https://github.com/brewpirate/zen-flow/issues/12) for restoration.
 
 ## Hooks
 
-Three enforcement hooks install automatically with the plugin:
+Three enforcement hook scripts ship with the plugin; they are registered through skill frontmatter, not plugin-wide:
 
 | Hook | Type | Behavior |
 |------|------|----------|
 | `enforce-plan-mode-tools` | Stop | In plan mode, prevents ending a turn without calling `ExitPlanMode` or `AskUserQuestion` |
-| `enforce-work-validation` | Stop | After `exec-plan` or `dispatch`, prevents finishing without running `check-work` |
+| `enforce-work-validation` | Stop | After `exec-plan`, `dispatch` or `collab`, prevents finishing without running `check-work` |
 | `enforce-local-plans` | PreToolUse | Redirects plan writes from `~/.claude/plans/` to the project's `resources/plans/` directory |
 
 See [Hooks](/plugins/zenflow/hooks) for more detail.

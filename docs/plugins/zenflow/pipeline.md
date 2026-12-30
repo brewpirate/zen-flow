@@ -100,4 +100,4 @@ Reads `.claude/zen.local.md` to find documentation paths, assesses which docs ar
 
 ## Temporarily removed commands
 
-`/zenflow:audit`, `/zenflow:refactor`, `/zenflow:review`, and `/zenflow:status` were pruned on 2026-04-15 pending redesign. Full skill bodies are preserved in GitHub issues [#8](https://github.com/brewpirate/zen-flow/issues/8) (audit), [#9](https://github.com/brewpirate/zen-flow/issues/9) (refactor), [#10](https://github.com/brewpirate/zen-flow/issues/10) (review), and [#11](https://github.com/brewpirate/zen-flow/issues/11) (status).
+`/zenflow:audit`, `/zenflow:refactor`, and `/zenflow:status` were pruned on 2026-04-15 pending redesign. Full skill bodies are preserved in GitHub issues [#8](https://github.com/brewpirate/zen-flow/issues/8) (audit), [#9](https://github.com/brewpirate/zen-flow/issues/9) (refactor), and [#11](https://github.com/brewpirate/zen-flow/issues/11) (status).

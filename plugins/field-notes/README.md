@@ -13,8 +13,8 @@ It's also a record for humans. Open the HTML viewer, filter by branch or outcome
 ## Installation
 
 ```bash
-/plugin marketplace add brewpirate/zenflow
-/plugin install field-notes@zen
+/plugin marketplace add brewpirate/zen-flow
+/plugin install field-notes@zen-marketplace
 /reload-plugins
 ```
 
@@ -88,7 +88,7 @@ JSONL was chosen over SQLite, markdown, or separate files because:
 |-------|-------------|
 | `timestamp` | ISO 8601 |
 | `workedOn` | What this is about — plan path, issue number, or freeform description |
-| `type` | `work`, `bug-fix`, `refactor`, `audit`, `exploration`, `review`, `reflection` |
+| `type` | `work`, `bug-fix`, `refactor`, `audit`, `exploration`, `review`, `reflection`, `context-refresh` |
 | `summary` | One sentence describing what was accomplished |
 
 ### Key Optional Fields
@@ -175,15 +175,15 @@ Health:
 `zenflow:check-work` Gate 5 invokes `field-notes:write` automatically. If field-notes isn't installed, it falls back to appending directly to `.claude/journal.jsonl` with the full schema.
 
 Other zenflow integrations:
-- `zenflow:collab` triggers `field-notes:reflect` at end of session
-- `zenflow:collab` delegates write entries with `origin: "delegated"`
+- `zenflow:collab` writes a journal entry at end of session
+- Agents spawned by another agent write entries with `origin: "delegated"`
 - `zenflow:idea` writes `exploration` type entries on completion
 
 ## Workflows & Diagrams
 
 See **[docs/plugins/field-notes/workflows.md](../../docs/plugins/field-notes/workflows.md)** for workflow diagrams and usage examples.
 
-**Diagrams:** [Basic Write/Read Cycle](#) | [zenflow Integration](#) | [Session Retrospective](#) | [Filtering](#) | [Primary vs. Delegated](#) | [Weekly Health Cadence](#)
+**Diagrams:** [Basic Write/Read Cycle](../../docs/plugins/field-notes/workflows.md#basic-entry-cycle) | [zenflow Integration](../../docs/plugins/field-notes/workflows.md#zenflow-pipeline-integration) | [Session Retrospective](../../docs/plugins/field-notes/workflows.md#end-of-session-retrospective) | [Filtering](../../docs/plugins/field-notes/workflows.md#filtering-entries) | [Primary vs. Delegated](../../docs/plugins/field-notes/workflows.md#primary-and-delegated-entries) | [Weekly Health Cadence](../../docs/plugins/field-notes/workflows.md#weekly-health-summary)
 
 ## Plugin Structure
 
