@@ -92,7 +92,7 @@ You: /zenflow:collab
 
 ---
 
-> **Note:** `/zenflow:audit`, `/zenflow:refactor`, `/zenflow:review`, and `/zenflow:status` workflows were removed on 2026-04-15 pending redesign. See issues [#8](https://github.com/brewpirate/zen-flow/issues/8)–[#11](https://github.com/brewpirate/zen-flow/issues/11).
+> **Note:** `/zenflow:audit`, `/zenflow:refactor`, and `/zenflow:status` workflows were removed on 2026-04-15 pending redesign. See issues [#8](https://github.com/brewpirate/zen-flow/issues/8), [#9](https://github.com/brewpirate/zen-flow/issues/9), and [#11](https://github.com/brewpirate/zen-flow/issues/11).
 
 ---
 

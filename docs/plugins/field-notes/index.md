@@ -14,8 +14,8 @@ The journal is also useful for humans. You can filter by branch, outcome, or dat
 ## Installation
 
 ```bash
-/plugin marketplace add brewpirate/zenflow
-/plugin install field-notes@zen
+/plugin marketplace add brewpirate/zen-flow
+/plugin install field-notes@zen-marketplace
 /reload-plugins
 ```
 
@@ -46,8 +46,8 @@ The file can be committed to the repository or added to `.gitignore`, depending 
 `/zenflow:check-work` invokes `field-notes:write` automatically as Gate 5. If field-notes is not installed, `check-work` falls back to writing a journal entry directly to `.claude/journal.jsonl` using the same schema.
 
 Other automatic integrations:
-- `zenflow:collab` triggers `field-notes:reflect` at the end of a session
-- `zenflow:collab` delegate agents write entries with `origin: "delegated"` to distinguish their work from the primary session
+- `zenflow:collab` writes a journal entry at the end of a session
+- Agents spawned by another agent write entries with `origin: "delegated"` to distinguish their work from the primary session
 - `zenflow:idea` writes `exploration` type entries when an exploration session completes
 
 ## Browser Viewer
@@ -57,7 +57,7 @@ The plugin includes an HTML viewer at `plugins/field-notes/scripts/journal.html`
 Alternatively, open it directly from the terminal without a server:
 
 ```bash
-xdg-open "file://$(realpath scripts/journal.html)#$(base64 -w0 .claude/journal.jsonl)"
+xdg-open "file://$(realpath plugins/field-notes/scripts/journal.html)#$(base64 -w0 .claude/journal.jsonl)"
 ```
 
 The viewer shows:

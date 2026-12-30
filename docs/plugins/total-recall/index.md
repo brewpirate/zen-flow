@@ -22,8 +22,8 @@ One notable property: **different models converge on different terms for the sam
 ## Installation
 
 ```bash
-/plugin marketplace add brewpirate/zenflow
-/plugin install total-recall@zen
+/plugin marketplace add brewpirate/zen-flow
+/plugin install total-recall@zen-marketplace
 /reload-plugins
 ```
 
@@ -35,6 +35,7 @@ One notable property: **different models converge on different terms for the sam
 | `/total-recall:seed [path] [--models m1,m2]` | Batch-scan docs, rules, skills, and project knowledge |
 | `/total-recall:list [filter]` | Show all stored triggers |
 | `/total-recall:index` | Rebuild the reverse lookup index from stored triggers |
+| `/total-recall:write` | Write trigger phrases from `triggers.json` into file frontmatter |
 | `/total-recall:forget <path>` | Remove triggers for a file or glob pattern |
 | `/total-recall:compare <path>` | Run all three models (haiku/sonnet/opus) for comparison |
 

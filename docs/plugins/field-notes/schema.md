@@ -50,6 +50,7 @@ Each entry in `.claude/journal.jsonl` is a JSON object on a single line. The sch
 | `exploration` | Exploratory research or ideation |
 | `review` | A code review was done |
 | `reflection` | End-of-session retrospective (written by `reflect`) |
+| `context-refresh` | Handoff entry written by `zenflow:context-refresh` |
 
 ## Optional fields
 

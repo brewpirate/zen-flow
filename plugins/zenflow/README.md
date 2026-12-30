@@ -17,15 +17,15 @@ Zen Flow is opinionated about process but flexible about execution. You can run 
 ## Installation
 
 ```bash
-/plugin marketplace add brewpirate/zenflow
-/plugin install zenflow@zen
-/plugin install field-notes@zen
+/plugin marketplace add brewpirate/zen-flow
+/plugin install zenflow@zen-marketplace
+/plugin install field-notes@zen-marketplace
 /reload-plugins
 ```
 
 ## Quick Start
 
-Run `/zen` to see the interactive menu, or invoke any skill directly:
+Run `/zenflow:zenflow` to see the interactive menu, or invoke any skill directly:
 
 ```
 /zenflow:idea    Build a new user notification system
@@ -83,7 +83,7 @@ These work independently of the pipeline:
 
 - **`/zenflow:docs`** — Create or update project documentation. Reads `.claude/zen.local.md` for doc paths, assesses what's stale, asks what to update, writes it.
 
-> **Temporarily removed (tracked for restoration):** `/zenflow:audit`, `/zenflow:refactor`, `/zenflow:review`, `/zenflow:status`, and `testing-anti-patterns` were pruned on 2026-04-15 — see issues [#8](https://github.com/brewpirate/zen-flow/issues/8), [#9](https://github.com/brewpirate/zen-flow/issues/9), [#10](https://github.com/brewpirate/zen-flow/issues/10), [#11](https://github.com/brewpirate/zen-flow/issues/11), [#12](https://github.com/brewpirate/zen-flow/issues/12).
+> **Temporarily removed (tracked for restoration):** `/zenflow:audit`, `/zenflow:refactor`, `/zenflow:status`, and `testing-anti-patterns` were pruned on 2026-04-15 — see issues [#8](https://github.com/brewpirate/zen-flow/issues/8), [#9](https://github.com/brewpirate/zen-flow/issues/9), [#11](https://github.com/brewpirate/zen-flow/issues/11), [#12](https://github.com/brewpirate/zen-flow/issues/12).
 
 ### Field Notes (separate plugin)
 
@@ -98,7 +98,7 @@ Journal entries are stored in `.claude/journal.jsonl` (single file, append-only)
 
 | Skill | Invocation | Model | Purpose |
 |-------|-----------|-------|---------|
-| Menu | `/zen` | — | Interactive skill picker |
+| Menu | `/zenflow:zenflow` | — | Interactive skill picker |
 | Init | `/zenflow:init` | — | Scan codebase and agents to generate zen.local.md config |
 | Collab | `/zenflow:collab` | Opus | Collaborative session — explore, research, create issues |
 | Build | `/zenflow:build` | Opus | Build a GitHub issue into a PR |
@@ -111,6 +111,7 @@ Journal entries are stored in `.claude/journal.jsonl` (single file, append-only)
 | Validate | `/zenflow:check-work` | — | Lint, format, tests, docs, journal gates |
 | Bug Fix | `/zenflow:bug-fix` | — | Diagnose and fix with agent pipeline |
 | Docs | `/zenflow:docs` | — | Create or update documentation |
+| Schedule | `/zenflow:schedule` | — | Schedule periodic trigger/rule refresh |
 | Playwright Verification | — | — | Runtime verification with proof artifacts (companion skill) |
 | Journal Write | `/field-notes:write` | — | Append structured journal entry |
 | Journal Read | `/field-notes:read` | — | View and filter entries |
@@ -128,15 +129,15 @@ Journal entries are stored in `.claude/journal.jsonl` (single file, append-only)
 
 ## Hooks
 
-Zen Flow includes three hooks that enforce workflow discipline:
+Zen Flow includes three hook scripts that enforce workflow discipline:
 
 | Hook | Type | What it does |
 |------|------|-------------|
 | `enforce-plan-mode-tools` | Stop | In plan mode, blocks ending a turn without calling `ExitPlanMode` or `AskUserQuestion` |
-| `enforce-work-validation` | Stop | After `zenflow:exec-plan` or `zenflow:dispatch`, blocks finishing without running `zenflow:check-work` |
+| `enforce-work-validation` | Stop | After `zenflow:exec-plan`, `zenflow:dispatch` or `zenflow:collab`, blocks finishing without running `zenflow:check-work` |
 | `enforce-local-plans` | PreToolUse | Redirects plan file writes from `~/.claude/plans/` to the project's `resources/plans/` directory |
 
-These fire automatically when the plugin is installed. No configuration needed.
+There is no plugin-wide `hooks/hooks.json`; hooks are registered in skill frontmatter. `enforce-local-plans` is registered by `zenflow:plan` and `enforce-work-validation` by `zenflow:collab`. `enforce-plan-mode-tools` is not currently registered by any skill. No configuration needed.
 
 ## Configuration
 
@@ -161,6 +162,9 @@ docs:
       glob: "*.md"
     - name: API Reference
       path: docs/api-reference.md
+
+plans:
+  dir: resources/plans
 
 agents:
   - domain: api-routes
@@ -190,6 +194,7 @@ Style notes: use tables for config options, code blocks for commands.
 | `project` | All skills | Detected language and framework |
 | `docs` | zenflow:docs | Documentation file paths and directories |
 | `agents` | zenflow:bug-fix | Domain-to-agent mapping for the codebase |
+| `plans` | `enforce-local-plans` hook | Directory for plan files (`dir`, default `resources/plans`) |
 
 ### agents fields
 
@@ -218,7 +223,7 @@ Style notes: use tables for config options, code blocks for commands.
 ## Plugin Structure
 
 ```
-zen-marketplace/
+zen-flow/
 ├── .claude-plugin/
 │   └── marketplace.json
 ├── plugins/zenflow/
@@ -228,7 +233,7 @@ zen-marketplace/
 │   │   ├── error-detective.md        # Sonnet — root cause analysis
 │   │   └── error-coordinator.md      # Sonnet — cascade risk analysis
 │   ├── commands/
-│   │   ├── zenflow.md                # /zen interactive menu
+│   │   ├── zenflow.md                # /zenflow:zenflow interactive menu
 │   │   ├── build.md                  # /zenflow:build
 │   │   ├── review.md                 # /zenflow:review
 │   │   ├── idea.md                   # /zenflow:idea
@@ -237,7 +242,9 @@ zen-marketplace/
 │   │   ├── exec-plan.md              # /zenflow:exec-plan
 │   │   ├── check-work.md             # /zenflow:check-work
 │   │   ├── bug-fix.md                # /zenflow:bug-fix
-│   │   └── docs.md                   # /zenflow:docs
+│   │   ├── docs.md                   # /zenflow:docs
+│   │   ├── context-refresh.md        # /zenflow:context-refresh
+│   │   └── schedule.md               # /zenflow:schedule
 │   ├── hooks/
 │   │   └── scripts/
 │   │       ├── enforce-plan-mode-tools.sh    # Stop — plan mode discipline
@@ -260,6 +267,7 @@ zen-marketplace/
 │       ├── playwright-verification/SKILL.md  # runtime verification companion
 │       ├── collab/SKILL.md           # zenflow:collab — collaborative session (Opus)
 │       ├── context-refresh/SKILL.md  # zenflow:context-refresh — mid-session context shed
+│       ├── schedule/SKILL.md         # zenflow:schedule — periodic trigger/rule refresh
 │       └── init/SKILL.md             # zenflow:init — generate zen.local.md config
 └── plugins/field-notes/
     ├── .claude-plugin/

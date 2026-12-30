@@ -95,5 +95,5 @@ Open `plugins/field-notes/scripts/journal.html` in a browser, select your `journ
 Open directly from the terminal without a server:
 
 ```bash
-xdg-open "file://$(realpath scripts/journal.html)#$(base64 -w0 .claude/journal.jsonl)"
+xdg-open "file://$(realpath plugins/field-notes/scripts/journal.html)#$(base64 -w0 .claude/journal.jsonl)"
 ```
